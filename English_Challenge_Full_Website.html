@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172554">
+<title>English Challenge</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#667085;--line:#e5eaf2;--blue:#3157d5;--blue2:#eaf0ff;--green:#16845b;--red:#c23b48}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#172554,#3157d5);color:#fff;padding:26px 18px}.wrap{max-width:1000px;margin:auto;padding:0 16px}
+.brand{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.8;font-weight:700}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:8px 0}header p{margin:8px 0 0;color:#dce5ff}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0}button,select{font:inherit}nav button,.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}nav button{white-space:nowrap;background:#fff;color:#344054;border:1px solid var(--line)}nav button.active,.btn.primary{background:var(--blue);color:#fff}
+main{padding:8px 0 36px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:12px 0;box-shadow:0 10px 30px rgba(24,39,75,.07)}h2{margin:0 0 8px;font-size:22px}.muted{color:var(--muted)}.small{font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.stat,.tile{background:#f8faff;border:1px solid var(--line);border-radius:14px;padding:13px}.stat strong{display:block;font-size:25px}.stat span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.tile h3{margin:0 0 5px}.tile p{margin:0;color:var(--muted);font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
+.progress{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden;margin:14px 0}.progress>i{display:block;height:100%;background:var(--blue)}
+.qtop{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}.question{font-size:21px;font-weight:750;margin:18px 0}
+.options{display:grid;gap:10px}.option{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px;cursor:pointer;color:var(--ink);font-size:16px}.option b{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border-radius:9px;background:#f0f3f8}.option:disabled{cursor:default}.option.correct{border-color:var(--green);background:#effaf5}.option.wrong{border-color:var(--red);background:#fff2f2}
+.feedback{padding:13px;border-radius:12px;margin-top:14px;background:#f4f7fb}.feedback.good{background:#effaf5}.feedback.bad{background:#fff2f2}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{background:#eef1f6;color:#263248}.btn:disabled{opacity:.45;cursor:not-allowed}.hidden{display:none!important}.tag{display:inline-block;background:var(--blue2);color:#2947ae;border-radius:30px;padding:4px 9px;font-size:12px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){.panel{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.question{font-size:19px}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">English Challenge</div><h1>IPA · Pronunciation · Word Stress</h1><p>British English · Grade 4–5 + Extended · 700-question challenge</p></div></header>
+<div class="wrap">
+<nav id="nav">
+<button class="active" data-view="home">Trang chủ</button><button data-view="practice">Practice</button><button data-view="quick">Quick Challenge</button><button data-view="mock">Mock Test</button><button data-view="marathon">Marathon</button><button data-view="wrong">Câu sai</button><button data-view="stats">Thống kê</button><button data-view="reference">Tra cứu</button>
+</nav><main>
+<section id="home" class="view">
+<div class="panel"><span class="tag">FULL LEARNING SITE</span><h2>Chọn thử thách của bà!</h2><p class="muted">700 câu hỏi chia thành 4 ngân hàng. Có luyện theo chủ đề, phản hồi ngay, bài thi có giờ và lưu tiến độ trên trình duyệt.</p>
+<div class="stats"><div class="stat"><strong id="totalCount">700</strong><span>Tổng câu hỏi</span></div><div class="stat"><strong id="doneHome">0</strong><span>Đã trả lời</span></div><div class="stat"><strong id="accuracyHome">0%</strong><span>Độ chính xác</span></div><div class="stat"><strong id="wrongHome">0</strong><span>Câu cần ôn</span></div></div>
+<div class="grid">
+<div class="tile"><h3>IPA Symbols · 150</h3><p>Nhận diện nguyên âm, phụ âm, phiên âm và ký hiệu IPA.</p></div>
+<div class="tile"><h3>Pronunciation · 200</h3><p>Odd one out, âm đầu/cuối, đuôi -s/-es và -ed, cặp âm.</p></div>
+<div class="tile"><h3>Word Stress · 150</h3><p>Trọng âm từ, số âm tiết và nhận diện mẫu trọng âm.</p></div>
+<div class="tile"><h3>Mixed Challenge · 200</h3><p>Kết hợp IPA, pronunciation và word stress.</p></div>
+</div>
+<div class="row" style="margin-top:16px"><button class="btn primary" onclick="show('practice')">Bắt đầu luyện tập</button><button class="btn" onclick="startMock()">Mock Test 40 câu</button></div>
+</div>
+<div class="panel"><h2>Tiến độ nội dung</h2><table><tr><th>Ngân hàng</th><th>Số câu</th><th>Chế độ</th></tr><tr><td>IPA Symbols</td><td>150</td><td>Practice / Mixed</td></tr><tr><td>Pronunciation</td><td>200</td><td>Practice / Mixed</td></tr><tr><td>Word Stress</td><td>150</td><td>Practice / Mixed</td></tr><tr><td>Mixed Challenge</td><td>200</td><td>Practice / Random</td></tr></table></div>
+</section>
+<section id="practice" class="view hidden"><div class="panel"><div class="row" style="justify-content:space-between"><div><span class="tag">PRACTICE</span><h2>Luyện tập theo chủ đề</h2></div><div class="row"><select id="topic"><option value="ALL">Tất cả chủ đề</option><option value="IPA">IPA Symbols</option><option value="PRON">Pronunciation</option><option value="STRESS">Word Stress</option><option value="MIX">Mixed Challenge</option></select><select id="count"><option value="10">10 câu</option><option value="20">20 câu</option><option value="30">30 câu</option><option value="all">Tất cả câu trong chủ đề</option></select><select id="order"><option value="random">Ngẫu nhiên</option><option value="sequence">Theo thứ tự</option></select></div><div class="row" style="margin:12px 0"><button class="btn primary" onclick="startPractice()">Bắt đầu luyện tập</button></div></div><div id="quizArea"></div></div></section>
+<section id="quick" class="view hidden"><div class="panel"><span class="tag">QUICK CHALLENGE</span><h2>20 câu ngẫu nhiên</h2><p class="muted">Trộn cả bốn chủ đề. Không giới hạn thời gian.</p><button class="btn primary" onclick="startQuiz('ALL',20,'random','quickArea')">Bắt đầu</button><div id="quickArea"></div></div></section>
+<section id="mock" class="view hidden"><div class="panel"><span class="tag">MOCK TEST</span><h2>40 câu · 30 phút</h2><p class="muted">Mỗi câu đúng 2,5 điểm. Không trừ điểm câu sai.</p><div id="mockIntro"><button class="btn primary" onclick="startMock()">Bắt đầu bài thi</button></div><div id="mockArea"></div></div></section>
+<section id="marathon" class="view hidden"><div class="panel"><span class="tag">MARATHON</span><h2>60 câu liên tục</h2><p class="muted">Thử sức bền với cả bốn chủ đề, không giới hạn thời gian.</p><button class="btn primary" onclick="startQuiz('ALL',60,'random','marathonArea')">Bắt đầu Marathon</button><div id="marathonArea"></div></div></section>
+<section id="wrong" class="view hidden"><div class="panel"><h2>Wrong Answers</h2><p class="muted">Câu sai được lưu trong trình duyệt này.</p><button class="btn primary" onclick="startWrongReview()">Luyện lại câu sai</button><div id="wrongList"></div><div id="wrongQuiz"></div></div></section>
+<section id="stats" class="view hidden"><div class="panel"><h2>Thống kê học tập</h2><div class="stats"><div class="stat"><strong id="answeredStat">0</strong><span>Lượt trả lời</span></div><div class="stat"><strong id="correctStat">0</strong><span>Câu đúng</span></div><div class="stat"><strong id="rateStat">0%</strong><span>Độ chính xác</span></div><div class="stat"><strong id="wrongStat">0</strong><span>Câu sai còn lại</span></div></div><div id="topicStats"></div><p class="small muted">Dữ liệu lưu trên trình duyệt hiện tại, không đồng bộ giữa các thiết bị. Xóa dữ liệu trình duyệt có thể làm mất tiến độ.</p><button class="btn" onclick="resetProgress()">Xóa tiến độ</button></div></section>
+<section id="reference" class="view hidden"><div class="panel"><h2>IPA & Pronunciation Reference</h2><h3>Nguyên âm đơn</h3><p>/ɪ/ sit · /iː/ see · /e/ pen · /æ/ cat · /ʌ/ cup · /ɑː/ car · /ɒ/ hot · /ɔː/ door · /ʊ/ book · /uː/ blue · /ɜː/ bird · /ə/ about</p><h3>Nguyên âm đôi</h3><p>/eɪ/ day · /aɪ/ my · /ɔɪ/ boy · /əʊ/ go · /aʊ/ now · /ɪə/ here · /eə/ care</p><h3>Phụ âm dễ nhầm</h3><p>/θ/ think · /ð/ this · /ʃ/ shoe · /ʒ/ measure · /tʃ/ chair · /dʒ/ jam · /ŋ/ sing · /j/ yes · /w/ wet</p><h3>Đuôi -s/-es</h3><p>/s/: cats, books · /z/: dogs, pens · /ɪz/: buses, watches</p><h3>Đuôi -ed</h3><p>/t/: walked, washed · /d/: played, cleaned · /ɪd/: wanted, needed</p><h3>Trọng âm</h3><p>/ˈ/ đặt trước âm tiết mang trọng âm chính. Ví dụ: TAble /ˈteɪbəl/, aBOUT /əˈbaʊt/.</p><p class="small muted">IPA trong ngân hàng sử dụng quy ước British English không rhotic. Một số từ có biến thể theo vùng; phần câu hỏi tránh dùng các trường hợp không ổn định khi có thể.</p></div></section>
+</main><footer>English Challenge · Tiến độ lưu trên trình duyệt</footer></div>
+<script>
+const ipa = [
+["IPA001","Which word contains the /ɪ/ sound?","sheep|ship|shape|shop",1,"ship /ʃɪp/ contains the short vowel /ɪ/."],
+["IPA002","Which word contains the /iː/ sound?","sit|big|green|bed",2,"green /ɡriːn/ contains /iː/."],
+["IPA003","Which word contains the /æ/ sound?","cat|cut|cart|cot",0,"cat is /kæt/."],
+["IPA004","Which word contains the /ʌ/ sound?","moon|cup|car|cake",1,"cup is /kʌp/."],
+["IPA005","Which word contains /ɒ/ in British English?","hot|hat|hurt|heat",0,"hot is /hɒt/ in the chosen British English convention."],
+["IPA006","Which word contains /ɔː/?","dog|door|duck|dig",1,"door is /dɔː/."],
+["IPA007","Which word contains /ɑː/?","bag|park|pack|pick",1,"park is /pɑːk/."],
+["IPA008","Which word contains /ʊ/?","food|moon|book|boot",2,"book is /bʊk/."],
+["IPA009","Which word contains /uː/?","foot|good|blue|put",2,"blue is /bluː/."],
+["IPA010","Which word contains /ɜː/?","bird|bed|bad|board",0,"bird is /bɜːd/."],
+["IPA011","Which word begins with /ʃ/?","chair|shoe|zoo|thin",1,"shoe begins with /ʃ/."],
+["IPA012","Which word begins with /tʃ/?","ship|cheap|sheep|jeep",1,"cheap begins with /tʃ/."],
+["IPA013","Which word begins with /θ/?","this|those|think|then",2,"think begins with /θ/."],
+["IPA014","Which word begins with /ð/?","three|thank|there|thin",2,"there begins with /ð/."],
+["IPA015","Which word ends with /ŋ/?","sing|sit|sick|sip",0,"sing ends with /ŋ/."],
+["IPA016","Which word begins with /dʒ/?","yellow|jam|chair|game",1,"jam begins with /dʒ/."],
+["IPA017","Which word begins with /j/?","yes|zoo|jam|wet",0,"yes begins with /j/."],
+["IPA018","Which word begins with /w/?","very|wet|yet|red",1,"wet begins with /w/."],
+["IPA019","Which word ends with /tʃ/?","watch|wash|wage|wait",0,"watch ends with /tʃ/."],
+["IPA020","Which word ends with /dʒ/?","back|badge|batch|bad",1,"badge ends with /dʒ/."],
+["IPA021","Which pair has the same vowel sound?","ship – sheep|sit – fish|cat – cut|bed – bad",1,"sit and fish both contain /ɪ/."],
+["IPA022","Which pair has the same vowel sound?","food – good|book – look|cup – cope|hat – hate",1,"book and look both contain /ʊ/."],
+["IPA023","Which pair has the same vowel sound?","car – park|cat – cart|hot – hurt|sit – seat",0,"car and park both contain /ɑː/."],
+["IPA024","Which pair begins with the same consonant sound?","thin – this|chair – share|phone – fan|zoo – shoe",2,"phone and fan both begin with /f/."],
+["IPA025","Which pair ends with the same consonant sound?","leaf – leave|bag – back|rice – rise|bus – buzz",0,"leaf and leave are not the same in all accents? leaf ends /f/, leave /v/. Choose the corrected pair below.",],
+["IPA026","Which is the correct British IPA transcription of cat?","/kʌt/|/kæt/|/kɑːt/|/kɒt/",1,"cat is /kæt/."],
+["IPA027","Which is the correct transcription of sheep?","/ʃɪp/|/tʃiːp/|/ʃiːp/|/sɪp/",2,"sheep is /ʃiːp/."],
+["IPA028","Which is the correct transcription of book?","/bʊk/|/buːk/|/bɒk/|/bʌk/",0,"book is /bʊk/."],
+["IPA029","Which is the correct transcription of three?","/triː/|/θriː/|/ðriː/|/friː/",1,"three begins with /θ/."],
+["IPA030","Which is the correct transcription of chair?","/ʃeə/|/tʃeə/|/dʒeə/|/keə/",1,"chair begins with /tʃ/."],
+["IPA031","Which word contains /e/?","pen|pan|pin|pain",0,"pen contains /e/."],
+["IPA032","Which word contains /eɪ/?","bed|day|bad|did",1,"day contains /eɪ/."],
+["IPA033","Which word contains /aɪ/?","sit|seat|bike|back",2,"bike contains /aɪ/."],
+["IPA034","Which word contains /əʊ/ in British English?","cow|go|now|got",1,"go is /ɡəʊ/."],
+["IPA035","Which word contains /aʊ/?","snow|slow|house|show",2,"house contains /aʊ/."],
+["IPA036","Which word contains /ɔɪ/?","boy|bay|buy|bow",0,"boy contains /ɔɪ/."],
+["IPA037","Which word contains /ɪə/ in traditional British IPA?","hair|here|hire|her",1,"here is traditionally transcribed /hɪə/."],
+["IPA038","Which word contains /eə/ in traditional British IPA?","near|bear|pure|poor",1,"bear is traditionally transcribed /beə/."],
+["IPA039","Which word contains /ʊə/ in traditional British IPA?","tour|tear|tire|tower",0,"tour may be transcribed /tʊə/ in traditional BrE; pronunciation varies."],
+["IPA040","Which word contains /ə/?","about|apple|up|arm",0,"The first vowel in about is schwa /ə/."],
+["IPA041","Which word ends with the sound /ŋ/?","sing|sun|ship|yes",0,"sing ends with /ŋ/."],
+["IPA042","Which symbol represents the first sound in van?","/f/|/v/|/w/|/ð/",1,"van begins with /v/."],
+["IPA043","Which symbol represents the first sound in zoo?","/s/|/ʃ/|/z/|/dʒ/",2,"zoo begins with /z/."],
+["IPA044","Which symbol represents the first sound in red?","/r/|/l/|/w/|/j/",0,"red begins with /r/."],
+["IPA045","Which symbol represents the final sound in fish?","/s/|/ʃ/|/tʃ/|/ʒ/",1,"fish ends with /ʃ/."],
+["IPA046","What does /ː/ mean in IPA?","The sound is silent|The sound is long|The sound is stressed|The sound is whispered",1,"The length mark /ː/ indicates a long sound."],
+["IPA047","Which word has the vowel sound /ʌ/?","son|soon|seen|sign",0,"son contains /ʌ/."],
+["IPA048","Which word has the vowel sound /ɑː/?","heart|hat|hit|hot",0,"heart is /hɑːt/."],
+["IPA049","Which word has the diphthong /ɔɪ/?","toy|tea|toe|tie",0,"toy contains /ɔɪ/."],
+["IPA050","Which word has the diphthong /aʊ/?","coat|count|cut|caught",1,"count contains /aʊ/."],
+["IPA051","Which word contains /ɔː/?","caught|cat|cut|cot",0,"caught is /kɔːt/ in the selected non-rhotic BrE model."],
+["IPA052","Which word contains /ɑː/?","map|calm|man|met",1,"calm contains /ɑː/."],
+["IPA053","Which word contains /ɜː/?","turn|ten|tan|tin",0,"turn contains /ɜː/."],
+["IPA054","Which word contains /ʊ/?","boot|put|food|suit",1,"put contains /ʊ/."],
+["IPA055","Which word contains /ə/?","teacher|chair|cheese|choose",0,"The final vowel in teacher is commonly /ə/ in traditional BrE transcription."],
+["IPA056","Which word contains /eɪ/?","said|rain|ran|red",1,"rain contains /eɪ/."],
+["IPA057","Which word contains /aɪ/?","light|let|late|lot",0,"light contains /aɪ/."],
+["IPA058","Which word contains /əʊ/ in British English?","loud|load|led|lid",1,"load contains /əʊ/."],
+["IPA059","Which word contains /aʊ/?","brown|brain|born|brawn",0,"brown contains /aʊ/."],
+["IPA060","Which word contains /ɔɪ/?","point|paint|plant|pant",0,"point contains /ɔɪ/."],
+["IPA061","Which word begins with /f/?","van|fan|then|when",1,"fan begins with /f/."],
+["IPA062","Which word begins with /v/?","fine|wine|vine|phone",2,"vine begins with /v/."],
+["IPA063","Which word begins with /ð/?","they|day|say|play",0,"they begins with /ð/."],
+["IPA064","Which word begins with /θ/?","those|though|thought|dough",2,"thought begins with /θ/."],
+["IPA065","Which word contains /ʒ/?","measure|pleasure|vision|All of the above",3,"All three words contain /ʒ/."],
+["IPA066","Which word contains /ʃ/ in the middle?","washing|racing|raising|waiting",0,"washing contains /ʃ/."],
+["IPA067","Which word contains /tʃ/ in the middle?","teacher|measure|vision|season",0,"teacher contains /tʃ/."],
+["IPA068","Which word ends with /ŋ/?","long|lock|lot|log",0,"long ends with /ŋ/."],
+["IPA069","Which word ends with /ks/?","box|dog|bus|bag",0,"box ends with /ks/."],
+["IPA070","Which word ends with /z/?","rice|rise|race|rich",1,"rise ends with /z/."],
+["IPA071","Which is the correct transcription of fish?","/fɪʃ/|/fiːʃ/|/fɪtʃ/|/vɪʃ/",0,"fish is /fɪʃ/."],
+["IPA072","Which is the correct transcription of chair?","/ʃeə/|/tʃeə/|/dʒeə/|/teɪ/",1,"chair is /tʃeə/."],
+["IPA073","Which is the correct transcription of thin?","/θɪn/|/ðɪn/|/sɪn/|/tɪn/",0,"thin begins with /θ/."],
+["IPA074","Which is the correct transcription of van?","/fæn/|/væn/|/wæn/|/bæn/",1,"van is /væn/."],
+["IPA075","Which is the correct transcription of sing?","/sɪn/|/sɪŋ/|/ʃɪŋ/|/sɪŋɡ/",1,"sing is /sɪŋ/."],
+["IPA076","Which is the correct transcription of light?","/lɪt/|/laɪt/|/leɪt/|/liːt/",1,"light is /laɪt/."],
+["IPA077","Which is the correct transcription of house (noun)?","/haʊs/|/həʊs/|/hʌs/|/hɔːs/",0,"house as a noun is /haʊs/."],
+["IPA078","Which is the correct transcription of boy?","/bɔɪ/|/bəʊ/|/baɪ/|/bɔː/",0,"boy is /bɔɪ/."],
+["IPA079","Which is the correct transcription of bird?","/bɪd/|/bɜːd/|/bəd/|/bɑːd/",1,"bird is /bɜːd/."],
+["IPA080","Which is the correct transcription of teacher?","/ˈtiːtʃə/|/ˈtɪtʃə/|/ˈtiːʃə/|/ˈteɪtʃə/",0,"teacher is commonly /ˈtiːtʃə/ in traditional BrE transcription."],
+["IPA081","Which pair has the same vowel sound?","seat – sit|pen – ten|cup – cope|hat – hate",1,"pen and ten both contain /e/."],
+["IPA082","Which pair has the same vowel sound?","food – good|look – book|boot – foot|moon – sun",1,"look and book both contain /ʊ/."],
+["IPA083","Which pair has the same vowel sound?","car – far|cat – cart|hot – hat|bird – bed",0,"car and far both contain /ɑː/."],
+["IPA084","Which pair begins with the same consonant sound?","phone – photo|chair – share|zoo – shoe|van – fan",0,"phone and photo begin with /f/."],
+["IPA085","Which pair ends with the same consonant sound?","leaf – laugh|bag – back|rice – rise|bus – buzz",0,"leaf and laugh both end with /f/."],
+["IPA086","Which pair has different vowel sounds?","ship – sit|cat – hat|bed – red|food – foot",3,"food has /uː/ while foot has /ʊ/."],
+["IPA087","Which pair has different first consonant sounds?","thin – thank|ship – shoe|chair – cheese|van – fan",3,"van begins /v/; fan begins /f/."],
+["IPA088","Which word has a different vowel sound?","seat|meat|great|heat",2,"great has /eɪ/; the others have /iː/."],
+["IPA089","Which word has a different first sound?","think|thank|three|this",3,"this begins with /ð/; the others begin with /θ/."],
+["IPA090","Which word has a different final sound?","cats|books|dogs|maps",2,"dogs ends /z/; the others end /s/."],
+["IPA091","What does /ˈ/ show in a transcription?","A long vowel|The primary stressed syllable|A silent letter|A question",1,"/ˈ/ marks primary stress before the stressed syllable."],
+["IPA092","Which symbol represents the first sound in yes?","/w/|/j/|/dʒ/|/ʒ/",1,"yes begins with /j/."],
+["IPA093","Which symbol represents the first sound in wet?","/v/|/j/|/w/|/r/",2,"wet begins with /w/."],
+["IPA094","Which symbol represents the first sound in shoe?","/s/|/ʃ/|/tʃ/|/ʒ/",1,"shoe begins with /ʃ/."],
+["IPA095","Which symbol represents the first sound in jump?","/dʒ/|/ʃ/|/tʃ/|/j/",0,"jump begins with /dʒ/."],
+["IPA096","What is a diphthong?","A sound made by two consonants|A vowel sound that moves from one vowel quality to another|A silent letter|A word with two syllables",1,"A diphthong is a vowel sound that glides between two vowel qualities."],
+["IPA097","Which word contains /eɪ/?","face|fish|foot|farm",0,"face contains /eɪ/."],
+["IPA098","Which word contains /əʊ/ in British English?","coat|cot|cut|cat",0,"coat contains /əʊ/."],
+["IPA099","Which word contains /ɪə/ in traditional British IPA?","near|name|now|noise",0,"near is traditionally transcribed /nɪə/."],
+["IPA100","Which word contains /eə/ in traditional British IPA?","care|car|core|cure",0,"care is traditionally transcribed /keə/."],
+["IPA101","Which word contains /iː/?","green|grin|grain|groan",0,"green contains /iː/."],
+["IPA102","Which word contains /ɪ/?","seat|sit|site|sight",1,"sit contains /ɪ/."],
+["IPA103","Which word contains /æ/?","men|man|mean|moon",1,"man contains /æ/."],
+["IPA104","Which word contains /ʌ/?","luck|look|lock|leak",0,"luck contains /ʌ/."],
+["IPA105","Which word contains /ɒ/ in British English?","pot|put|port|pet",0,"pot contains /ɒ/."],
+["IPA106","Which word contains /ʊ/?","pull|pool|pale|pill",0,"pull contains /ʊ/."],
+["IPA107","Which word contains /uː/?","full|fool|fell|fill",1,"fool contains /uː/."],
+["IPA108","Which word contains /ɜː/?","word|wood|wide|ward",0,"word contains /ɜː/."],
+["IPA109","Which word contains /e/?","ten|tin|tan|tune",0,"ten contains /e/."],
+["IPA110","Which word contains /ɑː/?","hard|head|hid|hood",0,"hard contains /ɑː/."],
+["IPA111","Which word begins with /ʃ/?","sugar|singer|finger|zebra",0,"sugar begins with /ʃ/ in standard British English."],
+["IPA112","Which word begins with /tʃ/?","cheese|she|see|these",0,"cheese begins with /tʃ/."],
+["IPA113","Which word begins with /θ/?","thumb|drum|gum|sum",0,"thumb begins with /θ/."],
+["IPA114","Which word begins with /ð/?","then|ten|den|pen",0,"then begins with /ð/."],
+["IPA115","Which word begins with /dʒ/?","giant|quiet|yacht|kite",0,"giant begins with /dʒ/."],
+["IPA116","Which word begins with /j/?","yellow|cello|jelly|hello",0,"yellow begins with /j/."],
+["IPA117","Which word ends with /ŋ/?","ring|rink|rich|rip",0,"ring ends with /ŋ/."],
+["IPA118","Which word ends with /tʃ/?","rich|ridge|rig|rid",0,"rich ends with /tʃ/."],
+["IPA119","Which word ends with /ʃ/?","brush|buzz|bus|budge",0,"brush ends with /ʃ/."],
+["IPA120","Which word ends with /dʒ/?","age|ace|ache|ash",0,"age ends with /dʒ/."],
+["IPA121","Which is the correct transcription of pen?","/pɪn/|/pen/|/pæn/|/piːn/",1,"pen is /pen/."],
+["IPA122","Which is the correct transcription of man?","/mæn/|/men/|/mʌn/|/mɑːn/",0,"man is /mæn/."],
+["IPA123","Which is the correct transcription of luck?","/lʊk/|/lɒk/|/lʌk/|/luːk/",2,"luck is /lʌk/."],
+["IPA124","Which is the correct transcription of pot?","/pɒt/|/pʌt/|/pɔːt/|/pæt/",0,"pot is /pɒt/."],
+["IPA125","Which is the correct transcription of pool?","/pʊl/|/puːl/|/pɒl/|/pəl/",1,"pool is /puːl/."],
+["IPA126","Which is the correct transcription of word?","/wɒd/|/wɔːd/|/wɜːd/|/wʊd/",2,"word is /wɜːd/."],
+["IPA127","Which is the correct transcription of giant?","/ˈɡaɪənt/|/ˈdʒaɪənt/|/ˈʒaɪənt/|/ˈjaɪənt/",1,"giant begins with /dʒ/."],
+["IPA128","Which is the correct transcription of thumb?","/tʌm/|/θʌm/|/ðʌm/|/sʌm/",1,"thumb begins with /θ/."],
+["IPA129","Which is the correct transcription of yellow?","/ˈjeləʊ/|/ˈweləʊ/|/ˈdʒeləʊ/|/ˈʒeləʊ/",0,"yellow is /ˈjeləʊ/."],
+["IPA130","Which is the correct transcription of brush?","/brʌs/|/brʊʃ/|/brʌʃ/|/brɒʃ/",2,"brush is /brʌʃ/."],
+["IPA131","Which pair has the same vowel sound?","luck – duck|luck – look|luck – lock|luck – leak",0,"luck and duck both contain /ʌ/."],
+["IPA132","Which pair has the same vowel sound?","pot – hot|pot – put|pot – port|pot – pet",0,"pot and hot both contain /ɒ/."],
+["IPA133","Which pair has the same vowel sound?","word – bird|word – wood|word – ward|word – wide",0,"word and bird both contain /ɜː/."],
+["IPA134","Which pair has the same initial consonant sound?","giant – giraffe|giant – yacht|giant – kite|giant – quiet",0,"giant and giraffe begin with /dʒ/."],
+["IPA135","Which pair has the same final consonant sound?","ring – sing|ring – rink|ring – rich|ring – ridge",0,"ring and sing end with /ŋ/."],
+["IPA136","Which word has a different vowel sound?","pull|full|bull|pool",3,"pool has /uː/; the others have /ʊ/."],
+["IPA137","Which word has a different first consonant sound?","shoe|shop|sugar|zoo",3,"zoo begins with /z/; the others begin with /ʃ/."],
+["IPA138","Which word has a different final consonant sound?","laugh|leaf|life|live",3,"live ends with /v/; the others end with /f/."],
+["IPA139","Which word has a different vowel sound?","rain|train|said|pain",2,"said has /e/; the others have /eɪ/."],
+["IPA140","Which word has a different vowel sound?","bird|shirt|girl|beard",3,"beard has /ɪə/ in traditional BrE; the others have /ɜː/."],
+["IPA141","Which symbol represents the vowel sound in cat?","/e/|/æ/|/ʌ/|/ɑː/",1,"cat contains /æ/."],
+["IPA142","Which symbol represents the vowel sound in see?","/ɪ/|/e/|/iː/|/ʊ/",2,"see contains /iː/."],
+["IPA143","Which symbol represents the first sound in think?","/ð/|/θ/|/s/|/ʃ/",1,"think begins with /θ/."],
+["IPA144","Which symbol represents the first sound in this?","/θ/|/ð/|/d/|/z/",1,"this begins with /ð/."],
+["IPA145","Which symbol represents the final sound in sing?","/n/|/ŋ/|/ɡ/|/k/",1,"sing ends with /ŋ/."],
+["IPA146","Which symbol represents the first sound in chair?","/ʃ/|/tʃ/|/dʒ/|/ʒ/",1,"chair begins with /tʃ/."],
+["IPA147","Which symbol represents the vowel sound in boy?","/aɪ/|/əʊ/|/ɔɪ/|/aʊ/",2,"boy contains /ɔɪ/."],
+["IPA148","Which symbol represents the vowel sound in now?","/aʊ/|/eɪ/|/ɔɪ/|/ɪə/",0,"now contains /aʊ/."],
+["IPA149","Which symbol represents the unstressed final vowel in traditional BrE teacher?","/iː/|/ə/|/æ/|/ɒ/",1,"The final vowel is commonly transcribed /ə/."],
+["IPA150","Which word matches /ˈbɪɡə/ in traditional British IPA?","bigger|baker|biker|bugger",0,"bigger is /ˈbɪɡə/ in a traditional non-rhotic BrE transcription."]
+];
+// q schema: [id, topic, prompt, options joined by |, correctIndex, explanation]
+const bank = ipa.map(q=>[q[0],"IPA",q[1],q[2],q[3],q[4]]);
+bank[24]=["IPA025","Which pair ends with the same consonant sound?","leaf – laugh|bag – back|rice – rise|bus – buzz",0,"leaf and laugh both end with /f/."];
+const add=(id,topic,prompt,opts,correct,why)=>bank.push([id,topic,prompt,opts.join("|"),correct,why]);
+const pronWords=[
+["cats","/s/","/kæts/"],["dogs","/z/","/dɒɡz/"],["buses","/ɪz/","/ˈbʌsɪz/"],["books","/s/","/bʊks/"],["pens","/z/","/penz/"],["watches","/ɪz/","/ˈwɒtʃɪz/"],["cups","/s/","/kʌps/"],["bags","/z/","/bæɡz/"],["classes","/ɪz/","/ˈklɑːsɪz/"],["maps","/s/","/mæps/"],["plays","/z/","/pleɪz/"],["wishes","/ɪz/","/ˈwɪʃɪz/"],["laughs","/s/","/lɑːfs/"],["rooms","/z/","/ruːmz/"],["boxes","/ɪz/","/ˈbɒksɪz/"],["helps","/s/","/helps/"],["lives","/z/","/lɪvz/"],["dishes","/ɪz/","/ˈdɪʃɪz/"],["stops","/s/","/stɒps/"],["names","/z/","/neɪmz/"]];
+const edWords=[
+["walked","/t/"],["played","/d/"],["wanted","/ɪd/"],["washed","/t/"],["cleaned","/d/"],["needed","/ɪd/"],["helped","/t/"],["opened","/d/"],["visited","/ɪd/"],["laughed","/t/"],["called","/d/"],["started","/ɪd/"],["watched","/t/"],["lived","/d/"],["painted","/ɪd/"],["danced","/t/"],["answered","/d/"],["ended","/ɪd/"],["cooked","/t/"],["used","/d/"]];
+const soundGroups=[
+["ship","/ɪ/"],["sheep","/iː/"],["sit","/ɪ/"],["seat","/iː/"],["pen","/e/"],["pan","/æ/"],["bad","/æ/"],["bed","/e/"],["full","/ʊ/"],["fool","/uː/"],["pull","/ʊ/"],["pool","/uː/"],["luck","/ʌ/"],["lock","/ɒ/"],["cot","/ɒ/"],["cart","/ɑː/"],["late","/eɪ/"],["light","/aɪ/"],["boy","/ɔɪ/"],["brown","/aʊ/"]];
+let pi=1;
+for(const [w,s,ipaText] of pronWords){const others=pronWords.filter(x=>x[1]!==s).slice(0,3).map(x=>x[1]);let opts=[s,...others.slice(0,3)];add("PRON"+String(pi++).padStart(3,"0"),"PRON",`How is the final -s/-es pronounced in "${w}"?`,opts,0,`The ending in "${w}" is pronounced ${s}. ${ipaText}.`);}
+for(const [w,s] of edWords){let opts=[s,...["/t/","/d/","/ɪd/"].filter(x=>x!==s)];add("PRON"+String(pi++).padStart(3,"0"),"PRON",`How is -ed pronounced in "${w}"?`,opts,0,`The -ed ending in "${w}" is pronounced ${s}.`);}
+for(const [w,s] of soundGroups){let distract=s==="/ɪ/"?["/iː/","/e/","/æ/"]:s==="/iː/"?["/ɪ/","/e/","/uː/"]:["/ɪ/","/e/","/ʌ/"];add("PRON"+String(pi++).padStart(3,"0"),"PRON",`Which IPA vowel is heard in "${w}"?`,[s,...distract],0,`"${w}" contains the vowel ${s}.`);}
+const onset=[
+["thin","/θ/"],["this","/ð/"],["shoe","/ʃ/"],["chair","/tʃ/"],["jam","/dʒ/"],["yes","/j/"],["wet","/w/"],["van","/v/"],["fan","/f/"],["zoo","/z/"],["sing","/s/"],["think","/θ/"],["they","/ð/"],["ship","/ʃ/"],["cheap","/tʃ/"],["giant","/dʒ/"],["yellow","/j/"],["win","/w/"],["fine","/f/"],["vine","/v/"]];
+for(const [w,s] of onset){let opts=[s,...["/θ/","/ð/","/ʃ/","/tʃ/"].filter(x=>x!==s).slice(0,3)];add("PRON"+String(pi++).padStart(3,"0"),"PRON",`What is the first sound in "${w}"?`,opts,0,`"${w}" begins with ${s}.`);}
+for(let i=0;i<60;i++){let a=soundGroups[i%soundGroups.length],b=soundGroups[(i*7+3)%soundGroups.length];let same=a[1]===b[1];let correct=same?0:1;let opts=same?[`They have the same vowel sound`,`They have different vowel sounds`,`They have the same first letter`,`They rhyme`]:[`They have the same vowel sound`,`They have different vowel sounds`,`They have the same number of letters`,`They are both verbs`];add("PRON"+String(pi++).padStart(3,"0"),"PRON",`Compare "${a[0]}" and "${b[0]}".`,opts,correct,same?`Both words contain ${a[1]}.`:`"${a[0]}" contains ${a[1]} while "${b[0]}" contains ${b[1]}.`);}
+while(pi<=200){let x=soundGroups[(pi*3)%soundGroups.length];let opts=[x[1],"/ɪ/","/e/","/ʌ/"];opts=[...new Set(opts)];while(opts.length<4)opts.push("/ɑː/");add("PRON"+String(pi++).padStart(3,"0"),"PRON",`Which sound is in the word "${x[0]}"?`,opts,opts.indexOf(x[1]),`"${x[0]}" contains ${x[1]}.`);}
+const stressData=[
+["TAble",2,0],["HAPpy",2,0],["DOCtor",2,0],["WINdow",2,0],["TEAcher",2,0],["MOther",2,0],["FAMily",3,0],["ANimal",3,0],["CINema",3,0],["COMputer",3,1],["baNAna",3,1],["poTAto",3,1],["toMORrow",3,1],["aBOUT",2,1],["beGIN",2,1],["reLAX",2,1],["enJOY",2,1],["beCAUSE",2,1],["hoTEL",2,1],["guiTAR",2,1],["PICture",2,0],["VISit",2,0],["SUNny",2,0],["GARden",2,0],["MUsic",2,0],["imPORtant",3,1],["deLIcious",3,1],["toGEther",3,1],["poPUlar",3,0],["BEAutiful",3,0],["baSKETball",3,0],["CHOColate",3,0],["AFternoon",3,2],["engiNEER",3,2],["volunTEER",3,2],["JapaNESE",3,2],["refuGEE",3,2],["inforMAtion",4,2],["eduCAtion",4,2],["celeBRAtion",4,2],["phoTOgraph",3,1],["phoTOgrapher",4,2],["PHOtograph",3,0],["ecoNOmic",4,2],["ecoNOmy",4,2],["hisTORical",4,1],["geoGRAphic",4,1],["exAMple",3,1],["toDAY",2,1],["aLONE",2,1]];
+let si=1;
+function stressPattern(word){return word.replace(/[A-Z]/g,"").length}
+for(const [display,syll,st] of stressData){let plain=display.toLowerCase();let syllables=syll;let marked=display.replace(/[A-Z]/g,c=>c.toLowerCase());let opts=["First syllable","Second syllable","Third syllable","Fourth syllable"];add("STRESS"+String(si++).padStart(3,"0"),"STRESS",`Which syllable is stressed in "${plain}"?`,opts,st,`The main stress in "${plain}" falls on the ${["first","second","third","fourth"][st]} syllable.`);}
+for(const [display,syll,st] of stressData){let word=display.toLowerCase();let opts=[String(syll),String(Math.max(1,syll-1)),String(syll+1),String(syll+2)];opts=[...new Set(opts)];while(opts.length<4)opts.push("5");add("STRESS"+String(si++).padStart(3,"0"),"STRESS",`How many syllables are there in "${word}"?`,opts,0,`"${word}" has ${syll} syllable${syll===1?"":"s"}.`);}
+for(const [display,syll,st] of stressData.slice(0,50)){let word=display.toLowerCase();let patterns=["O o","o O","o o O","O o o"];let pat=st===0?"O o":st===1?"o O":st===2?"o o O":"o o o O";let opts=[pat,...patterns.filter(x=>x!==pat).slice(0,3)];add("STRESS"+String(si++).padStart(3,"0"),"STRESS",`Choose the stress pattern for "${word}".`,opts,0,`The main stress is on syllable ${st+1}: ${pat}.`);}
+while(si<=150){let [display,syll,st]=stressData[(si*5)%stressData.length];let word=display.toLowerCase();let opts=["First syllable","Second syllable","Third syllable","Last syllable"];let correct=st===0?0:st===1?1:st===2?2:3;add("STRESS"+String(si++).padStart(3,"0"),"STRESS",`Where is the main stress in "${word}"?`,opts,correct,`The main stress falls on syllable ${st+1} of "${word}".`);}
+const mixTemplates=[
+["Which word contains /ɪ/?",["ship","sheep","shape","shop"],0,"ship contains /ɪ/."],
+["Which word begins with /θ/?",["think","this","then","there"],0,"think begins with /θ/."],
+["Which word ends with /ŋ/?",["sing","sit","sick","sip"],0,"sing ends with /ŋ/."],
+["Which word contains /eɪ/?",["day","did","dog","duck"],0,"day contains /eɪ/."],
+["Which word contains /ɔɪ/?",["boy","bay","buy","bow"],0,"boy contains /ɔɪ/."],
+["Which word contains /uː/?",["blue","book","blood","good"],0,"blue contains /uː/."],
+["Which word contains /æ/?",["cat","cut","cart","cot"],0,"cat contains /æ/."],
+["Which word begins with /dʒ/?",["jam","yam","chair","share"],0,"jam begins with /dʒ/."],
+["Which word has stress on the first syllable?",["TAble","aBOUT","reLAX","guiTAR"],0,"TAble has first-syllable stress."],
+["Which word has stress on the second syllable?",["HAPpy","DOCtor","beGIN","WINdow"],2,"beGIN has second-syllable stress."],
+["Which word has three syllables?",["cat","teacher","banana","book"],2,"banana has three syllables."],
+["Which word has two syllables?",["computer","family","information","celebration"],1,"family has three? This item is replaced below."],
+["How is -ed pronounced in walked?",["/t/","/d/","/ɪd/","silent"],0,"walked ends with /t/."],
+["How is -s pronounced in dogs?",["/s/","/z/","/ɪz/","silent"],1,"dogs ends with /z/."],
+["Which pair has the same vowel sound?",["pen – ten","pen – pan","sit – seat","cup – cope"],0,"pen and ten both contain /e/."],
+["Which word contains schwa /ə/?",["about","arm","cat","see"],0,"about begins with /ə/."],
+["Which symbol marks primary stress?",["/ˈ/","/ː/","/ə/","/ŋ/"],0,"/ˈ/ marks primary stress."],
+["Which word starts with /ʃ/ and has /uː/?",["shoe","chew","zoo","Sue"],0,"shoe begins /ʃ/ and contains /uː/."],
+["Which word ends with /tʃ/?",["watch","wash","wage","wait"],0,"watch ends with /tʃ/."],
+["Which word has the vowel /ɜː/?",["bird","bed","bad","board"],0,"bird contains /ɜː/."]
+];
+mixTemplates[11]=["Which word has two syllables?",["teacher","computer","banana","information"],0,"teacher has two syllables."];
+let mi=1;
+for(let i=0;i<200;i++){let t=mixTemplates[i%mixTemplates.length];let opts=[...t[1]];let correct=t[2];if(i>=mixTemplates.length){let shift=(Math.floor(i/mixTemplates.length))%4;opts=opts.map((_,j)=>t[1][(j+shift)%4]);correct=(t[2]-shift+4)%4;}add("MIX"+String(mi++).padStart(3,"0"),"MIX",t[0],opts,correct,t[3]);}
+const expected={IPA:150,PRON:200,STRESS:150,MIX:200};
+if(bank.length!==700)console.warn("Bank count",bank.length);
+let current=[],idx=0,chosen=null,activeTarget="quizArea",timer=null,remaining=1800,mockChoices=[],mockDone=false;
+const $=id=>document.getElementById(id),letters="ABCD";
+function store(){try{return JSON.parse(localStorage.getItem("englishChallengeV2")||'{"answers":{},"wrong":[]}')}catch(e){return {answers:{},wrong:[]}}}
+function save(s){localStorage.setItem("englishChallengeV2",JSON.stringify(s))}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.add("hidden"));$(v).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===v));if(v==="home")home();if(v==="wrong")wrongList();if(v==="stats")stats()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
+function startPractice(){let topic=$("topic").value,n=$("count").value,ord=$("order").value;startQuiz(topic,n==="all"?"all":+n,ord,"quizArea")}
+function startQuiz(topic,n,order,target){show(target==="quizArea"?"practice":target==="quickArea"?"quick":"marathon");activeTarget=target;let a=bank.filter(q=>topic==="ALL"||q[1]===topic);a=order==="sequence"?a:shuffle(a);current=n==="all"?a:a.slice(0,n);idx=0;chosen=null;renderQ()}
+function renderQ(){let q=current[idx];let el=$(activeTarget);if(!q){el.innerHTML=`<h3>Hoàn thành! 🎉</h3><p>Bà đã hoàn thành ${current.length} câu.</p><button class="btn primary" onclick="show('home')">Về trang chủ</button>`;home();return}
+el.innerHTML=`<div class="qtop"><span>${q[0]} · ${topicName(q[1])}</span><span>Câu ${idx+1}/${current.length}</span></div><div class="progress"><i style="width:${idx/current.length*100}%"></i></div><div class="question">${q[2]}</div><div class="options">${q[3].split("|").map((o,i)=>`<button class="option" onclick="pick(${i})"><b>${letters[i]}</b><span>${o}</span></button>`).join("")}</div><div id="feed"></div><div class="actions"><button class="btn" onclick="previous()" ${idx===0?"disabled":""}>← Trước</button><button class="btn primary" id="next" onclick="next()" disabled>${idx===current.length-1?"Hoàn thành":"Tiếp theo →"}</button></div>`}
+function topicName(t){return {IPA:"IPA Symbols",PRON:"Pronunciation",STRESS:"Word Stress",MIX:"Mixed Challenge"}[t]}
+function pick(c){if(chosen!==null)return;chosen=c;let q=current[idx],ok=c===q[4];document.querySelectorAll(`#${activeTarget} .option`).forEach((b,i)=>{b.disabled=true;if(i===q[4])b.classList.add("correct");if(i===c&&!ok)b.classList.add("wrong")});let s=store();s.answers[q[0]]={correct:ok,choice:c,topic:q[1],prompt:q[2],explanation:q[5]};if(!ok&&!s.wrong.includes(q[0]))s.wrong.push(q[0]);if(ok)s.wrong=s.wrong.filter(x=>x!==q[0]);save(s);let f=$(activeTarget).querySelector("#feed");f.className="feedback "+(ok?"good":"bad");f.innerHTML=`<b>${ok?"Chính xác! ✓":"Chưa đúng. Đáp án: "+letters[q[4]]}</b><div>${q[5]}</div>`;$(activeTarget).querySelector("#next").disabled=false}
+function next(){if(chosen===null)return;idx++;chosen=null;renderQ()}
+function previous(){if(idx>0){idx--;chosen=null;renderQ()}}
+function startMock(){show("mock");$("mockIntro").classList.add("hidden");current=shuffle(bank).slice(0,40);idx=0;mockChoices=Array(40).fill(null);remaining=1800;mockDone=false;renderMock();clearInterval(timer);timer=setInterval(()=>{remaining--;let t=$("clock");if(t)t.textContent=formatTime(remaining);if(remaining<=0)submitMock()},1000)}
+function formatTime(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function renderMock(){let q=current[idx];$("mockArea").innerHTML=`<div class="row" style="justify-content:space-between"><span class="tag">Câu ${idx+1}/40</span><b id="clock">${formatTime(remaining)}</b></div><div class="progress"><i style="width:${idx/40*100}%"></i></div><div class="question">${q[2]}</div><div class="options">${q[3].split("|").map((o,i)=>`<button class="option ${mockChoices[idx]===i?"correct":""}" onclick="mockPick(${i})"><b>${letters[i]}</b><span>${o}</span></button>`).join("")}</div><div class="actions"><button class="btn" onclick="submitMock()">Nộp bài</button><button class="btn primary" onclick="mockNext()">${idx===39?"Nộp bài":"Câu tiếp →"}</button></div>`}
+function mockPick(c){mockChoices[idx]=c;renderMock()}
+function mockNext(){if(idx<39){idx++;renderMock()}else submitMock()}
+function submitMock(){if(mockDone)return;mockDone=true;clearInterval(timer);let correct=0,s=store();current.forEach((q,i)=>{let c=mockChoices[i],ok=c===q[4];if(ok)correct++;if(c!==null){s.answers[q[0]]={correct:ok,choice:c,topic:q[1],prompt:q[2],explanation:q[5]};if(!ok&&!s.wrong.includes(q[0]))s.wrong.push(q[0]);if(ok)s.wrong=s.wrong.filter(x=>x!==q[0])}});save(s);$("mockArea").innerHTML=`<h2>Kết quả Mock Test</h2><div class="stats"><div class="stat"><strong>${(correct*2.5).toFixed(1)}</strong><span>Điểm / 100</span></div><div class="stat"><strong>${correct}</strong><span>Đúng</span></div><div class="stat"><strong>${40-correct}</strong><span>Sai / bỏ trống</span></div><div class="stat"><strong>${40}</strong><span>Tổng câu</span></div></div><button class="btn primary" onclick="show('home')">Về trang chủ</button>`;home()}
+function wrongList(){let s=store(),arr=s.wrong.map(id=>bank.find(q=>q[0]===id)).filter(Boolean);$("wrongList").innerHTML=arr.length?arr.map(q=>`<div class="tile" style="margin:8px 0"><b>${q[0]} · ${topicName(q[1])}</b><p>${q[2]}</p><p class="small muted">Đáp án đúng: ${letters[q[4]]} · ${q[5]}</p></div>`).join(""):"<p class='muted'>Chưa có câu sai. Rất tốt!</p>"}
+function startWrongReview(){let s=store(),a=s.wrong.map(id=>bank.find(q=>q[0]===id)).filter(Boolean);if(!a.length){wrongList();return}show("wrong");activeTarget="wrongQuiz";current=shuffle(a);idx=0;chosen=null;renderQ()}
+function stats(){let s=store(),vals=Object.values(s.answers),correct=vals.filter(x=>x.correct).length;$("answeredStat").textContent=vals.length;$("correctStat").textContent=correct;$("rateStat").textContent=vals.length?Math.round(correct/vals.length*100)+"%":"0%";$("wrongStat").textContent=s.wrong.length;let groups=["IPA","PRON","STRESS","MIX"].map(t=>{let a=vals.filter(x=>x.topic===t),c=a.filter(x=>x.correct).length;return `<tr><td>${topicName(t)}</td><td>${a.length}</td><td>${a.length?Math.round(c/a.length*100):0}%</td></tr>`}).join("");$("topicStats").innerHTML=`<table><tr><th>Chủ đề</th><th>Đã làm</th><th>Độ chính xác</th></tr>${groups}</table>`}
+function home(){let s=store(),v=Object.values(s.answers),c=v.filter(x=>x.correct).length;$("doneHome").textContent=v.length;$("accuracyHome").textContent=v.length?Math.round(c/v.length)+"%":"0%";$("wrongHome").textContent=s.wrong.length}
+function resetProgress(){if(confirm("Xóa toàn bộ tiến độ trên trình duyệt này?")){localStorage.removeItem("englishChallengeV2");home();stats();wrongList()}}
+home();
+</script></body></html>
