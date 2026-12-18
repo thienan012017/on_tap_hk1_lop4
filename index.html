@@ -1,6 +1,246 @@
-on_tap_hk1_lop4/
-│
-├── index.html                         ← SỬA FILE NÀY
-├── On_Khoa_hoc_HK1_lop_4.html
-├── On_lich_su_dia_ly_HK1_lop_4.html
-└── English_Challenge_Full_Website.html
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Góc học tập của Thiên Ân</title>
+
+<style>
+:root {
+  --ink: #243047;
+  --muted: #64748b;
+  --bg: #f3f6fc;
+  --blue: #3157a4;
+  --green: #18794e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, #dce9ff, transparent 38%),
+    radial-gradient(circle at bottom right, #d9f5e8, transparent 35%),
+    var(--bg);
+}
+
+.container {
+  width: min(1050px, 92%);
+  margin: auto;
+  padding: 55px 0;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.header .symbol {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin: 0 0 12px;
+  color: #233e78;
+}
+
+.header p {
+  color: var(--muted);
+  font-size: 16px;
+  margin: 0;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.menu-card {
+  background: white;
+  border-radius: 22px;
+  padding: 27px;
+  box-shadow: 0 8px 28px #24304712;
+  border: 1px solid #e1e8f2;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px #2430471c;
+}
+
+.school {
+  border-top: 6px solid #3157a4;
+}
+
+.english {
+  border-top: 6px solid #21966b;
+}
+
+.card-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.menu-card h2 {
+  font-size: 25px;
+  margin: 0 0 9px;
+}
+
+.school h2 {
+  color: #3157a4;
+}
+
+.english h2 {
+  color: #18794e;
+}
+
+.description {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 22px;
+  font-size: 14px;
+}
+
+.subject-list {
+  display: grid;
+  gap: 12px;
+}
+
+.subject-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: 13px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .2s;
+}
+
+.school .subject-link {
+  background: #edf3ff;
+  color: #294d91;
+}
+
+.school .subject-link:hover {
+  background: #dce8ff;
+}
+
+.english .subject-link {
+  background: #e9f7ef;
+  color: #176442;
+}
+
+.english .subject-link:hover {
+  background: #d5f0e1;
+}
+
+.arrow {
+  font-size: 20px;
+}
+
+.footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 40px;
+}
+
+@media (max-width: 700px) {
+  .container {
+    padding: 35px 0;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-card {
+    padding: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+  <header class="header">
+    <div class="symbol">📚</div>
+    <h1>GÓC HỌC TẬP</h1>
+    <p>Chọn nội dung để bắt đầu ôn luyện nhé!</p>
+  </header>
+
+  <section class="menu-grid">
+
+    <!-- MENU ÔN TẬP HỌC KÌ I -->
+    <div class="menu-card school">
+
+      <div class="card-icon">📘</div>
+      <h2>Ôn tập học kì I</h2>
+
+      <p class="description">
+        Các môn học lớp 4 · Năm học 2026–2027
+      </p>
+
+      <div class="subject-list">
+
+        <a class="subject-link"
+           href="On_lich_su_dia_ly_HK1_lop_4.html">
+          <span>🌏 Lịch sử và Địa lí</span>
+          <span class="arrow">›</span>
+        </a>
+
+        <a class="subject-link"
+           href="On_Khoa_hoc_HK1_lop_4.html">
+          <span>🔬 Khoa học</span>
+          <span class="arrow">›</span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- MENU ENGLISH CHALLENGE -->
+    <div class="menu-card english">
+
+      <div class="card-icon">🇬🇧</div>
+      <h2>English Challenge</h2>
+
+      <p class="description">
+        Luyện tiếng Anh qua các thử thách IPA,
+        Pronunciation và Word Stress.
+      </p>
+
+      <div class="subject-list">
+
+        <a class="subject-link"
+           href="English_Challenge_Full_Website.html">
+          <span>🎯 Bắt đầu luyện tập</span>
+          <span class="arrow">›</span>
+        </a>
+
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    Góc học tập · Learning is a journey
+  </footer>
+
+</main>
+
+</body>
+</html>
